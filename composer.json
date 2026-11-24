@@ -1,0 +1,62 @@
+{
+    "name": "aisuvro/laravel-deploy-actions",
+    "description": "A bearer-token authenticated HTTP API for running post-deploy maintenance commands on a live Laravel application.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "deploy",
+        "deployment",
+        "artisan",
+        "cpanel"
+    ],
+    "authors": [
+        {
+            "name": "aisuvro"
+        }
+    ],
+    "homepage": "https://github.com/aisuvro/laravel-deploy-actions",
+    "support": {
+        "issues": "https://github.com/aisuvro/laravel-deploy-actions/issues",
+        "source": "https://github.com/aisuvro/laravel-deploy-actions"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^11.0|^12.0|^13.0",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/filesystem": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aisuvro\\LaravelDeployActions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Aisuvro\\LaravelDeployActions\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Aisuvro\\LaravelDeployActions\\DeployActionsServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    }
+}
