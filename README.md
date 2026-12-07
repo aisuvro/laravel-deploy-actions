@@ -103,6 +103,7 @@ curl -X POST -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
 | `optimize:clear` | Removes every cache Laravel writes |
 | `migrate` | Runs the pending migrations, without asking for confirmation |
 | `tenants:migrate` | Runs the pending migrations of every tenant |
+| `queue:restart` | Signals running queue workers to restart after their current job |
 
 `tenants:migrate` is only offered when the application has it — that is the
 case when [stancl/tenancy](https://github.com/tenancyphp/tenancy) is installed.

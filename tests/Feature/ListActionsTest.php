@@ -23,6 +23,7 @@ class ListActionsTest extends TestCase
             'optimize:clear',
             'migrate',
             'tenants:migrate',
+            'queue:restart',
         ], $names);
     }
 
@@ -39,6 +40,9 @@ class ListActionsTest extends TestCase
 
         $this->assertTrue($actions['cache:clear']['available']);
         $this->assertSame('cache:clear', $actions['cache:clear']['command']);
+
+        $this->assertTrue($actions['queue:restart']['available']);
+        $this->assertSame('queue:restart', $actions['queue:restart']['command']);
     }
 
     public function test_it_reports_the_config_clear_actions_as_unavailable_when_they_are_switched_off(): void

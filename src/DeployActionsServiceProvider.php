@@ -9,6 +9,7 @@ use Aisuvro\LaravelDeployActions\Actions\ClearConfigAction;
 use Aisuvro\LaravelDeployActions\Actions\ClearRouteCacheAction;
 use Aisuvro\LaravelDeployActions\Actions\MigrateAction;
 use Aisuvro\LaravelDeployActions\Actions\OptimizeClearAction;
+use Aisuvro\LaravelDeployActions\Actions\QueueRestartAction;
 use Aisuvro\LaravelDeployActions\Actions\StorageLinkAction;
 use Aisuvro\LaravelDeployActions\Actions\TenantsMigrateAction;
 use Aisuvro\LaravelDeployActions\Console\Commands\GenerateTokenCommand;
@@ -81,6 +82,7 @@ class DeployActionsServiceProvider extends ServiceProvider
             new OptimizeClearAction($probe),
             new MigrateAction($probe),
             new TenantsMigrateAction($probe),
+            new QueueRestartAction($probe),
         ];
 
         foreach ((array) config('deploy-actions.actions', []) as $extra) {

@@ -14,6 +14,9 @@ class ActionRegistryTest extends TestCase
 
         $this->assertNotNull($registry->find('cache:clear'));
         $this->assertSame('cache:clear', $registry->find('cache:clear')?->name());
+
+        $this->assertNotNull($registry->find('queue:restart'));
+        $this->assertSame('queue:restart', $registry->find('queue:restart')?->name());
     }
 
     public function test_it_returns_null_for_an_unknown_action(): void
@@ -36,5 +39,10 @@ class ActionRegistryTest extends TestCase
 
         $this->assertSame('storage:link', $catalogue[0]['command']);
         $this->assertSame('Recreate the storage link', $catalogue[0]['label']);
+
+        $last = end($catalogue);
+        $this->assertSame('queue:restart', $last['name']);
+        $this->assertSame('queue:restart', $last['command']);
+        $this->assertSame('Restart the queue workers', $last['label']);
     }
 }

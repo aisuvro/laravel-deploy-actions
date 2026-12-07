@@ -20,6 +20,18 @@ class RunActionTest extends TestCase
         $this->assertNotEmpty($response->json('output'));
     }
 
+    public function test_it_runs_the_queue_restart_action(): void
+    {
+        $response = $this->withHeader('Authorization', 'Bearer test-token')
+            ->postJson('/deploy-actions/queue:restart')
+            ->assertOk();
+
+        $this->assertTrue($response->json('ok'));
+        $this->assertSame('queue:restart', $response->json('action'));
+        $this->assertSame('queue:restart', $response->json('command'));
+        $this->assertSame(0, $response->json('exit_code'));
+    }
+
     public function test_it_rejects_an_unknown_action(): void
     {
         $this->withHeader('Authorization', 'Bearer test-token')
