@@ -39,11 +39,15 @@ registered when a token is configured, so a request answers 404.
 
 ## The API
 
-Both endpoints answer with JSON. Both need the token:
+All endpoints answer with JSON. All of them need the token:
 
 ```
 GET  /deploy-actions
 POST /deploy-actions/{action}
+GET  /deploy-actions/queue/jobs
+POST /deploy-actions/queue/failed/retry
+POST /deploy-actions/queue/failed/forget
+POST /deploy-actions/queue/failed/flush
 ```
 
 ```bash
@@ -147,6 +151,38 @@ php artisan vendor:publish --tag=deploy-actions-config
 | `storage_link.strategy` | `backup` | `backup` keeps the removed directory, `delete` removes it |
 | `actions` | `[]` | Extra actions, see below |
 | `max_output_bytes` | `65536` | How much command output is returned |
+| `queue.default_limit` | `50` | Default number of jobs returned per section |
+| `queue.max_limit` | `200` | Maximum `limit` accepted by `GET /queue/jobs` |
+| `queue.max_exception_bytes` | `4096` | How much failed job exception text is returned per row |
+
+### Inspecting database queues
+
+When the target uses Laravel's `database` queue driver (or has `jobs`, `failed_jobs`, and `job_batches` tables):
+
+```bash
+curl -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
+     "https://example.com/deploy-actions/queue/jobs?queue=default&limit=50"
+```
+
+Failed jobs can be retried, forgotten, or flushed:
+
+```bash
+curl -X POST -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
+     -H 'Content-Type: application/json' -d '{"id":"<uuid>"}' \
+     https://example.com/deploy-actions/queue/failed/retry
+
+curl -X POST -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
+     -H 'Content-Type: application/json' -d '{"all":true}' \
+     https://example.com/deploy-actions/queue/failed/retry
+
+curl -X POST -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
+     -H 'Content-Type: application/json' -d '{"id":"<uuid>"}' \
+     https://example.com/deploy-actions/queue/failed/forget
+
+curl -X POST -H "Authorization: Bearer $DEPLOY_ACTIONS_TOKEN" \
+     -H 'Content-Type: application/json' -d '{}' \
+     https://example.com/deploy-actions/queue/failed/flush
+```
 
 ### Clearing the config cache
 

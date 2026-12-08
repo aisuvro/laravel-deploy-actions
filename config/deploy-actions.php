@@ -141,4 +141,20 @@ return [
 
     'max_output_bytes' => (int) env('DEPLOY_ACTIONS_MAX_OUTPUT', 65536),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Database queue inspection
+    |--------------------------------------------------------------------------
+    |
+    | Bounds how many rows and how much exception text the queue inspector
+    | returns per request so large tables cannot time out or overflow logs.
+    |
+    */
+
+    'queue' => [
+        'default_limit' => (int) env('DEPLOY_ACTIONS_QUEUE_LIMIT', 50),
+        'max_limit' => (int) env('DEPLOY_ACTIONS_QUEUE_MAX_LIMIT', 200),
+        'max_exception_bytes' => (int) env('DEPLOY_ACTIONS_QUEUE_MAX_EXCEPTION', 4096),
+    ],
+
 ];

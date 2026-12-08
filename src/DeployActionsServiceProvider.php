@@ -16,9 +16,11 @@ use Aisuvro\LaravelDeployActions\Console\Commands\GenerateTokenCommand;
 use Aisuvro\LaravelDeployActions\Console\Commands\ListActionsCommand;
 use Aisuvro\LaravelDeployActions\Contracts\DeployAction;
 use Aisuvro\LaravelDeployActions\Http\Controllers\DeployActionController;
+use Aisuvro\LaravelDeployActions\Http\Controllers\QueueController;
 use Aisuvro\LaravelDeployActions\Http\Middleware\AuthenticateDeployToken;
 use Aisuvro\LaravelDeployActions\Http\Middleware\ThrottleDeployActions;
 use Aisuvro\LaravelDeployActions\Support\ArtisanCommandProbe;
+use Aisuvro\LaravelDeployActions\Support\QueueInspector;
 use Aisuvro\LaravelDeployActions\Support\StorageLinker;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -32,6 +34,7 @@ class DeployActionsServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/deploy-actions.php', 'deploy-actions');
 
         $this->app->singleton(ArtisanCommandProbe::class);
+        $this->app->singleton(QueueInspector::class);
         $this->app->singleton(StorageLinker::class);
         $this->app->singleton(ActionRegistry::class, fn (Container $app): ActionRegistry => $this->buildRegistry($app));
     }
@@ -153,6 +156,18 @@ class DeployActionsServiceProvider extends ServiceProvider
         ])->prefix($prefix)->group(function () {
             Route::get('/', [DeployActionController::class, 'index'])
                 ->name('deploy-actions.v1.index');
+
+            Route::get('/queue/jobs', [QueueController::class, 'index'])
+                ->name('deploy-actions.v1.queue.index');
+
+            Route::post('/queue/failed/retry', [QueueController::class, 'retryFailed'])
+                ->name('deploy-actions.v1.queue.failed.retry');
+
+            Route::post('/queue/failed/forget', [QueueController::class, 'forgetFailed'])
+                ->name('deploy-actions.v1.queue.failed.forget');
+
+            Route::post('/queue/failed/flush', [QueueController::class, 'flushFailed'])
+                ->name('deploy-actions.v1.queue.failed.flush');
 
             Route::post('/{action}', [DeployActionController::class, 'run'])
                 ->name('deploy-actions.v1.run');
